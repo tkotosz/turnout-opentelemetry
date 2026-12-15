@@ -1,0 +1,25 @@
+# Level max, plus PHPStan's own extensions, included by hand (no extension installer):
+# deprecated calls, PHPUnit's assertions understood (and asserts that always pass or fail
+# reported), the strict rules (except `?:`, allowed); and thecodingmachine/safe's rule: a PHP
+# function that fails by returning false is called as its Safe\ version, which throws; and Turnout's
+# own extension (with the two it needs), so the pipelines in the tests are typed.
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/thecodingmachine/phpstan-safe-rule/phpstan-safe-rule.neon
+    - vendor/tkotosz/phpstan-utility-types/extension.neon
+    - vendor/tkotosz/phpstan-no-throw/extension.neon
+    - vendor/tkotosz/turnout-phpstan/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # a step claiming #[NoThrow] and throwing, on purpose: what the tests run, PHPStan refuses
+        - tests/Fixtures/Lying.php
+    strictRules:
+        disallowedShortTernary: false

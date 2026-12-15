@@ -1,0 +1,55 @@
+{
+    "name": "tkotosz/turnout-opentelemetry",
+    "description": "OpenTelemetry spans for Turnout pipeline runs: a span per run and per stage, for any monitoring that takes OTLP",
+    "type": "library",
+    "keywords": [
+        "turnout",
+        "pipeline",
+        "opentelemetry",
+        "tracing",
+        "observability"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4",
+        "open-telemetry/api": "^1.1",
+        "tkotosz/turnout-pipeline": "^0.5"
+    },
+    "require-dev": {
+        "nyholm/psr7": "^1.8",
+        "open-telemetry/sdk": "^1.1",
+        "open-telemetry/sem-conv": "^1.38",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.5",
+        "slevomat/coding-standard": "^8.32",
+        "squizlabs/php_codesniffer": "^4.0",
+        "symfony/http-client": "^7.0 || ^8.0",
+        "thecodingmachine/phpstan-safe-rule": "^1.5",
+        "thecodingmachine/safe": "^3.5",
+        "tkotosz/turnout-phpstan": "^0.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Turnout\\OpenTelemetry\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Turnout\\OpenTelemetry\\Tests\\": "tests/"
+        },
+        "files": [
+            "tests/Fixtures/functions.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": false,
+            "php-http/discovery": false,
+            "tbachert/spi": false
+        }
+    }
+}
