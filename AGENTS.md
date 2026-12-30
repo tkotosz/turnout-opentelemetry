@@ -22,9 +22,8 @@ pipelines in the tests; `thecodingmachine/safe` is for the tests only.
 - Mutation testing: `infection` with pcov or Xdebug (CI: PHP 8.4 with pcov); at least the share
   of covered mutants set in `infection.json5` must be caught. In CI a pull request mutates only
   the lines it changes (`--git-diff-lines --git-diff-base=origin/main
-  --ignore-msi-with-no-mutations`, the same locally on a branch); a push to `main` and the weekly
-  run mutate all of `src/`, and an escaped mutant found there is fixed in a pull request of its
-  own. Without pcov locally, after
+  --ignore-msi-with-no-mutations`, the same locally on a branch); CI
+  never mutates all of `src/`. Without pcov locally, after
   `composer install`, in a container working on a copy (nothing written back):
 
   ```sh
